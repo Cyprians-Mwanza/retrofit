@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/note.dart';
 import '../services/api_service.dart';
 import 'NoteDetailPage.dart';
+import 'package:dio/dio.dart';
 
 class NotesPage extends StatefulWidget {
   const NotesPage({super.key});
@@ -11,17 +12,22 @@ class NotesPage extends StatefulWidget {
 }
 
 class _NotesPageState extends State<NotesPage> {
-  final ApiService _apiService = ApiService();
-
+  late ApiService _apiService;
   Note? _note;
   bool _isLoading = true;
   String? _error;
-
   final int noteIdToDisplay = 1;
 
   @override
   void initState() {
     super.initState();
+    final dio = Dio();
+    dio.options = BaseOptions(
+      headers: {'Content-Type': 'application/json'},
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+    );
+    _apiService = ApiService(dio);
     _loadNote();
   }
 
@@ -48,7 +54,7 @@ class _NotesPageState extends State<NotesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Notes')),
+      appBar: AppBar(title: const Text('Notes (Retrofit)')),
       body: _buildBody(),
     );
   }
@@ -61,7 +67,7 @@ class _NotesPageState extends State<NotesPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Error: $_error', style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
+            Text('Error: $_error', style: const TextStyle(color: Colors.red)),
             const SizedBox(height: 16),
             ElevatedButton(onPressed: _loadNote, child: const Text('Retry')),
           ],

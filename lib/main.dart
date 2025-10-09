@@ -11,10 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Notes App (Dio Edition)',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      title: 'Retrofit Fetch Note',
       home: const NotesPage(),
       debugShowCheckedModeBanner: false,
     );
