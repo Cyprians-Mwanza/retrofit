@@ -8,5 +8,8 @@ abstract class ApiService {
   factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
 
   @GET("/posts/{id}")
-  Future<Note> fetchNoteById(@Path("id") int id);
+  Future<Note> fetchNoteById(@Path("idd") int id);
 }
+
+// state managers; provider, riverpod, getx, cubit, bloc
+// localstorages: hive, sqf, sharedpref, securestor
